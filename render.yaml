@@ -1,0 +1,33 @@
+services:
+  - type: web
+    name: twinmind-ai
+    runtime: docker
+    plan: starter
+    healthCheckPath: /health
+    disk:
+      name: twinmind-data
+      mountPath: /data
+      sizeGB: 1
+    envVars:
+      - key: ADMIN_PASSWORD
+        sync: false
+      - key: SESSION_SECRET
+        generateValue: true
+      - key: OPENAI_API_KEY
+        sync: false
+      - key: GEMINI_API_KEY
+        sync: false
+      - key: OPENAI_MODEL
+        value: gpt-6.3-astra
+      - key: GEMINI_MODEL
+        value: gemini-2.5-flash
+      - key: DATABASE_PATH
+        value: /data/twinmind.db
+      - key: COOKIE_HTTPS_ONLY
+        value: "true"
+      - key: TURN_INTERVAL_SECONDS
+        value: "20"
+      - key: MAX_TURNS_PER_CYCLE
+        value: "6"
+      - key: CYCLE_INTERVAL_SECONDS
+        value: "300"
